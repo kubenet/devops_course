@@ -218,3 +218,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+FROM
+[auth]
+[builder
+[internal]
+[runtime
+curl
+docker
+exporting
+resolve
