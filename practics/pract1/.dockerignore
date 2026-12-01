@@ -1,0 +1,15 @@
+# practics/pract1/.dockerignore
+.venv
+dist
+test
+scripts
+local_registry
+release_log.md
+__pycache__/
+*.pyc
+.pytest_cache
+.ruff_cache
+junit.xml
+coverage.xml
+*.tar
+*.tar.gz

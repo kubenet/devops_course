@@ -1,7 +1,8 @@
 """Простой Todo API для демонстрации процесса релизов."""
 
 from fastapi import FastAPI, HTTPException, Query
-from pydantic import BaseModel
+from typing import Annotated
+from pydantic import BaseModel, StringConstraints
 
 app = FastAPI(title="Todo API", version="0.2.0")
 
@@ -11,10 +12,11 @@ _next_id: int = 1
 
 
 # ─── Схемы данных (модели) ────────────────────────────────────────────────────
+Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 class TodoCreate(BaseModel):
     """Модель для создания задачи."""
-    title: str
+    title: Title 
     completed: bool = False
 
 
