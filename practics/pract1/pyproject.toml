@@ -1,6 +1,6 @@
 [project]
 name = "pract1"
-version = "0.1.0"
+version = "0.2.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
@@ -11,6 +11,8 @@ dependencies = [
     "fastapi>=0.162.2",
     "httpx2>=2.16.0",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
     "uvicorn>=0.54.0",
 ]
 
@@ -24,3 +26,6 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 testpaths = ["test"]              # где искать тесты (у нас папка test/, не tests/)
 addopts = "-ra --strict-markers"  # -ra: сводка по непрошедшим; strict: опечатка в маркере = ошибка
+
+[tool.uv.build-backend]
+module-name = ["pract1", "todo_api"]
